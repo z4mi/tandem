@@ -1,0 +1,14 @@
+From: sender@example.com
+Subject: CD - Encrypted Document
+Content-Type: multipart/mixed; boundary="boundary"
+
+--boundary
+Content-Type: text/plain
+
+Please find the encrypted direction attached.
+--boundary
+Content-Type: application/pdf
+Content-Disposition: attachment; filename="encrypted_direction.pdf"
+
+[ENCRYPTED DATA]
+--boundary--

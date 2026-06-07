@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pytest
+httpx
+sqlalchemy
+pydantic
+pydantic-settings
+python-multipart
+python-dotenv
+pypdf

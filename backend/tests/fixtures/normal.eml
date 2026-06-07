@@ -1,0 +1,17 @@
+From: sender@example.com
+To: receiver@example.com
+Subject: WBAS Audit - Case 123
+Date: Mon, 7 Jun 2026 10:00:00 +0000
+Message-ID: <normal@example.com>
+Content-Type: multipart/mixed; boundary="boundary"
+
+--boundary
+Content-Type: text/plain
+
+This is a normal audit email.
+--boundary
+Content-Type: application/pdf
+Content-Disposition: attachment; filename="audit_doc.pdf"
+
+[PDF DATA]
+--boundary--
