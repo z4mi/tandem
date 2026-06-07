@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import toast from 'react-hot-toast';
 import CaseFilters from '../components/CaseFilters';
 import CaseTable from '../components/CaseTable';
 import DashboardStats from '../components/DashboardStats';
@@ -23,14 +24,19 @@ const CaseList = () => {
       if (typeFilter !== 'all') filters.case_type = typeFilter;
       if (priorityFilter !== 'all') filters.priority = priorityFilter;
       
-      const [casesData, statsData] = await Promise.all([
-        getCases(filters),
-        getStats()
-      ]);
-      
-      setCases(casesData);
-      setStats(statsData);
-      setIsLoading(false);
+      try {
+        const [casesData, statsData] = await Promise.all([
+          getCases(filters),
+          getStats()
+        ]);
+        
+        setCases(casesData);
+        setStats(statsData);
+      } catch (error) {
+        toast.error('Failed to load dashboard data. Showing local fallback.');
+      } finally {
+        setIsLoading(false);
+      }
     };
     fetchData();
   }, [statusFilter, typeFilter, priorityFilter]);

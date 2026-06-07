@@ -72,8 +72,11 @@ def test_process_malformed_email(db, fixtures_dir):
     with patch("app.ingestion.service.crud") as mock_crud:
         mock_crud.get_case_by_thread_id.return_value = None
         mock_case = MagicMock()
+        mock_case.id = "malformed-case-id"
         mock_crud.create_case.return_value = mock_case
-        mock_crud.create_email.return_value = MagicMock(id="email-id")
+        mock_email = MagicMock()
+        mock_email.id = "email-id"
+        mock_crud.create_email.return_value = mock_email
         
         # Expecting it might fail or handle gracefully
         # If it fails, we should document it.

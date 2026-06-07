@@ -114,6 +114,10 @@ def process_email(db: Session, raw_email):
         attach_schema = schemas.AttachmentBase(**attach)
         crud.create_attachment(db, attach_schema, db_email.id, existing_case.id)
     
+    # Trigger analysis after ingestion
+    from ..analysis.engine import perform_analysis
+    perform_analysis(db, existing_case.id)
+    
     return existing_case
 
 def poll_emails(db: Session):

@@ -8,3 +8,5 @@ pydantic-settings
 python-multipart
 python-dotenv
 pypdf
+beautifulsoup4
+pytest-asyncio

@@ -4,10 +4,26 @@ from typing import List, Optional
 from . import crud, models, schemas
 from .database import engine, get_db
 
+from contextlib import asynccontextmanager
+from .monitor.scheduler import monitor_task
+import asyncio
+
 # Create the database tables
 models.Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="MCMC Compliance Case Automation API")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Start background monitor task
+    monitor_job = asyncio.create_task(monitor_task())
+    yield
+    # Clean up
+    monitor_job.cancel()
+    try:
+        await monitor_job
+    except asyncio.CancelledError:
+        pass
+
+app = FastAPI(title="MCMC Compliance Case Automation API", lifespan=lifespan)
 
 @app.get("/cases", response_model=List[schemas.Case])
 def read_cases(

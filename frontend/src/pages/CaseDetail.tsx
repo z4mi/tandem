@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Clock } from 'lucide-react';
+import toast from 'react-hot-toast';
 import { getCaseById, getEmailsForCase, getAttachmentsForCase } from '../api/cases';
 import { Case, Email, Attachment } from '../types';
 import StatusBadge from '../components/StatusBadge';
@@ -21,16 +22,21 @@ const CaseDetail = () => {
     const fetchData = async () => {
       if (!id) return;
       setIsLoading(true);
-      const [c, e, a] = await Promise.all([
-        getCaseById(id),
-        getEmailsForCase(id),
-        getAttachmentsForCase(id),
-      ]);
-      
-      if (c) setCaseData(c);
-      setEmails(e.length > 0 ? e : (c?.emails || []));
-      setAttachments(a.length > 0 ? a : (c?.attachments || []));
-      setIsLoading(false);
+      try {
+        const [c, e, a] = await Promise.all([
+          getCaseById(id),
+          getEmailsForCase(id),
+          getAttachmentsForCase(id),
+        ]);
+        
+        if (c) setCaseData(c);
+        setEmails(e.length > 0 ? e : (c?.emails || []));
+        setAttachments(a.length > 0 ? a : (c?.attachments || []));
+      } catch (error) {
+        toast.error('Failed to load case details. Showing local fallback.');
+      } finally {
+        setIsLoading(false);
+      }
     };
     fetchData();
   }, [id]);

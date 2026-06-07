@@ -97,6 +97,23 @@ class MonitorService:
                     source_type=data['source_type']
                 )
                 self.db.add(new_case)
+                
+                # Treat website posting as an 'email' from a system sender
+                new_email = models.Email(
+                    id=str(uuid.uuid4()),
+                    case_id=case_id,
+                    message_id=f"web-{uuid.uuid4()}@mcmc.gov.my",
+                    sender="system-monitor@mcmc.gov.my",
+                    subject=data['subject'],
+                    body_text=data['description'],
+                    received_at=datetime.datetime.now(datetime.timezone.utc)
+                )
+                self.db.add(new_email)
+                
+                # Trigger analysis
+                from ..analysis.engine import perform_analysis
+                perform_analysis(self.db, case_id)
+                
                 created_count += 1
                 logger.info(f"Created new case from website: {case_number} - {data['source_url']}")
         

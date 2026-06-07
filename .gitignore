@@ -13,3 +13,9 @@ venv/
 # IDE
 .vscode/
 .idea/
+
+# App specific
+backend/attachments/*
+!backend/attachments/.gitkeep
+*.db
+frontend/test_file
